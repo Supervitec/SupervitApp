@@ -1,29 +1,96 @@
 {
   "expo": {
     "name": "SupervitecApp",
-    "slug": "SupervitecApp",
+    "slug": "supervitec-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+    "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.theapp.supervitecapp",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Supervitec necesita acceso a tu ubicación para registrar tus recorridos de trabajo en tiempo real.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Supervitec necesita acceso continuo a tu ubicación para registrar movimientos incluso cuando la app esté en segundo plano.",
+        "NSLocationAlwaysUsageDescription": "Supervitec necesita seguir tu ubicación en segundo plano para registrar tus recorridos laborales de forma continua.",
+        "UIBackgroundModes": ["location", "fetch", "processing"]
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#FFFFFF"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.the_app.supervitecapp",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Supervitec necesita acceso a tu ubicación para registrar tus recorridos de trabajo.",
+          "locationAlwaysPermission": "Supervitec necesita acceso continuo para tracking en segundo plano.",
+          "locationWhenInUsePermission": "Supervitec necesita tu ubicación para registrar recorridos.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2E7D32",
+          "defaultChannel": "supervitec-notifications",
+          "sounds": ["./assets/sounds/notification.wav"]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "notification": {
+      "icon": "./assets/notification-icon.png",
+      "color": "#2E7D32",
+      "androidMode": "default",
+      "androidCollapsedTitle": "Supervitec",
+      "iosDisplayInForeground": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c1cda2b8-96cb-4952-84bc-5ee4e14a24d5"
+      }
+    },
+    "owner": "supervitec_ingenieria_sas",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/c1cda2b8-96cb-4952-84bc-5ee4e14a24d5"
     }
   }
 }
